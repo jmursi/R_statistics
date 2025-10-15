@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R for Statistical Analysis - 6-Session Curriculum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .slide-container {
+            width: 100%;
+            max-width: 1100px;
+            height: 85vh;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: white;
+        }
+        
+        .slides {
+            display: flex;
+            width: 1000%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .slide {
+            width: 10%;
+            height: 100%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .title-slide {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .session-slide {
+            background-color: white;
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .session-title {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            border-bottom: 4px solid;
+            padding-bottom: 15px;
+        }
+        
+        .session-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+            font-weight: 400;
+        }
+        
+        .subtitle {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+        
+        .info {
+            font-size: 1.3rem;
+            margin: 10px 0;
+        }
+        
+        .instructors {
+            margin-top: 30px;
+            font-size: 1.4rem;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+            height: calc(100% - 120px);
+        }
+        
+        .content-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-title {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        ul {
+            list-style-type: none;
+            flex-grow: 1;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+            font-size: 1.1rem;
+        }
+        
+        li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .key-point {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .nav-buttons {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            z-index: 100;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .slide-indicators {
+            position: absolute;
+            bottom: 65px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 100;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #bdc3c7;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .indicator.active {
+            background-color: #3498db;
+        }
+        
+        .session-1 .session-title { border-color: #3498db; }
+        .session-1 .content-card { border-top-color: #3498db; }
+        
+        .session-2 .session-title { border-color: #2ecc71; }
+        .session-2 .content-card { border-top-color: #2ecc71; }
+        
+        .session-3 .session-title { border-color: #e74c3c; }
+        .session-3 .content-card { border-top-color: #e74c3c; }
+        
+        .session-4 .session-title { border-color: #f39c12; }
+        .session-4 .content-card { border-top-color: #f39c12; }
+        
+        .session-5 .session-title { border-color: #9b59b6; }
+        .session-5 .content-card { border-top-color: #9b59b6; }
+        
+        .session-6 .session-title { border-color: #1abc9c; }
+        .session-6 .content-card { border-top-color: #1abc9c; }
+        
+        .highlight {
+            background-color: #3498db;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        
+        .info-section {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .info-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-title i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .r-benefits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .benefit-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .benefit-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ecf0f1;
+        }
+        
+        .code-block {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .session-number {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+        
+        .qa-slide {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .qa-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .qa-title {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+        
+        .contact-info {
+            margin-top: 40px;
+            font-size: 1.3rem;
+        }
+        
+        .contact-info p {
+            margin: 10px 0;
+        }
+        
+        .qa-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .qa-section h3 {
+            color: white;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .qa-list {
+            text-align: left;
+            font-size: 1.2rem;
+        }
+        
+        .qa-list li {
+            margin-bottom: 15px;
+            color: #ecf0f1;
+        }
+        
+        .assessment-slide {
+            background: white;
+            padding: 40px;
+        }
+        
+        .assessment-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .assessment-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+            text-align: center;
+        }
+        
+        .mcq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .option {
+            display: block;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+        }
+        
+        .option input {
+            margin-right: 10px;
+        }
+        
+        .assessment-instructions {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .assessment-instructions p {
+            margin: 5px 0;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slides">
+            <!-- Title Slide -->
+            <div class="slide title-slide">
+                <h1>R for Statistical Analysis</h1>
+                <p class="subtitle">6-Session Workshop for Master's Students</p>
+                <p class="info">Class: Wednesdays 6-8pm</p>
+                <p class="info">Duration: 2 Hours per Session</p>
+                <p class="info">Level: Beginner</p>
+                <div class="instructors">
+                    <p><span class="key-point">Instructors:</span></p>
+                    <p>Prof. Shem Otoi & Dr. Japheth Mursi</p>
+                </div>
+            </div>
+            
+            <!-- Pre-Course Assessment -->
+            <div class="slide assessment-slide">
+                <h2 class="assessment-title">Pre-Course Assessment</h2>
+                <p class="assessment-subtitle">Let's gauge your current knowledge of data analysis concepts</p>
+                
+                <div class="assessment-instructions">
+                    <p><i class="fas fa-info-circle"></i> Please answer these questions to help us understand your background.</p>
+                    <p>This is not a test - it just helps us tailor the course to your needs.</p>
+                </div>
+                
+                <div class="mcq-container">
+                    <div class="question">
+                        <div class="question-text">1. How familiar are you with statistical analysis?</div>
+                        <label class="option"><input type="radio" name="q1" value="a"> No prior experience</label>
+                        <label class="option"><input type="radio" name="q1" value="b"> Basic concepts only (mean, median, etc.)</label>
+                        <label class="option"><input type="radio" name="q1" value="c"> Comfortable with hypothesis testing</label>
+                        <label class="option"><input type="radio" name="q1" value="d"> Experienced with advanced statistical methods</label>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. What is your experience with programming?</div>
+                        <label class="option"><input type="radio" name="q2" value="a"> No programming experience</label>
+                        <label class="option"><input type="radio" name="q2" value="b"> Basic experience with another language</label>
+                        <label class="option"><input type="radio" name="q2" value="c"> Some experience with R</label>
+                        <label class="option"><input type="radio" name="q2" value="d"> Comfortable programming in R</label>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">3. How would you rate your data visualization skills?</div>
+                        <label class="option"><input type="radio" name="q3" value="a"> Only basic charts (Excel, etc.)</label>
+                        <label class="option"><input type="radio" name="q3" value="b"> Can create various chart types</label>
+                        <label class="option"><input type="radio" name="q3" value="c"> Experience with specialized visualization tools</label>
+                        <label class="option"><input type="radio" name="q3" value="d"> Advanced visualization with programming</label>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">4. What is your primary goal for this course?</div>
+                        <label class="option"><input type="radio" name="q4" value="a"> Academic research and thesis work</label>
+                        <label class="option"><input type="radio" name="q4" value="b"> Career advancement in data-related field</label>
+                        <label class="option"><input type="radio" name="q4" value="c"> Personal interest and skill development</label>
+                        <label class="option"><input type="radio" name="q4" value="d"> Required for my degree program</label>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">5. How do you typically work with data currently?</div>
+                        <label class="option"><input type="radio" name="q5" value="a"> Excel or similar spreadsheet software</label>
+                        <label class="option"><input type="radio" name="q5" value="b"> Point-and-click statistical software (SPSS, etc.)</label>
+                        <label class="option"><input type="radio" name="q5" value="c"> Basic programming with Python or similar</label>
+                        <label class="option"><input type="radio" name="q5" value="d"> Already using R for some analyses</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Session Day -->
+            <div class="slide session-slide">
+                <div class="info-section">
+                    <div class="info-title">
+                        <i class="fas fa-info-circle"></i>
+                        Info Session: Why R for Data Analysis?
+                    </div>
+                    <p>R is a powerful, open-source programming language specifically designed for statistical computing and graphics. Its flexibility and extensive package ecosystem make it a premier tool for data analysis across industries.</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-chart-line"></i>
+                            Why R is Essential
+                        </div>
+                        <ul>
+                            <li>Industry standard for statistical analysis</li>
+                            <li>Open source with no licensing costs</li>
+                            <li>Extensive package ecosystem (15,000+ packages)</li>
+                            <li>Superior data visualization capabilities</li>
+                            <li>Strong academic and research community</li>
+                            <li>Reproducible research workflows</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-briefcase"></i>
+                            Career Applications
+                        </div>
+                        <ul>
+                            <li>Data Scientist & Analyst roles</li>
+                            <li>Academic Research & Publications</li>
+                            <li>Business Intelligence & Analytics</li>
+                            <li>Healthcare & Biostatistics</li>
+                            <li>Financial Modeling & Risk Analysis</li>
+                            <li>Market Research & Consumer Insights</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Session 1 -->
+            <div class="slide session-slide session-1">
+                <div class="session-header">
+                    <div class="session-number">Session 1</div>
+                </div>
+                <h2 class="session-title">Foundations & The Tidyverse</h2>
+                <p class="session-subtitle">Building Your R Programming Foundation</p>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-bullseye"></i>
+                            What We Will Learn
+                        </div>
+                        <ul>
+                            <li>Navigate RStudio interface effectively</li>
+                            <li>Perform basic operations and create objects</li>
+                            <li>Understand vectors and data frames</li>
+                            <li>Install and use packages (focus on <span class="highlight">tidyverse</span>)</li>
+                            <li>Apply <span class="highlight">select()</span> and <span class="highlight">filter()</span> functions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-tasks"></i>
+                            Session Agenda
+                        </div>
+                        <ul>
+                            <li>Introduction to R and RStudio environment</li>
+                            <li>Basic arithmetic and logical operations</li>
+                            <li>Creating and manipulating vectors and data frames</li>
+                            <li>Introduction to R packages and installation</li>
+                            <li>Hands-on with <span class="highlight">dplyr</span> basics</li>
+                            <li>Practical exercises with sample datasets</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Session 2 -->
+            <div class="slide session-slide session-2">
+                <div class="session-header">
+                    <div class="session-number">Session 2</div>
+                </div>
+                <h2 class="session-title">Data Wrangling with dplyr</h2>
+                <p class="session-subtitle">Mastering Data Manipulation Techniques</p>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-bullseye"></i>
+                            What We Will Learn
+                        </div>
+                        <ul>
+                            <li>Master core <span class="highlight">dplyr</span> verbs for data manipulation</li>
+                            <li>Create new variables and summarize data</li>
+                            <li>Use the pipe operator (<span class="highlight">%>%</span>) to chain operations</li>
+                            <li>Perform grouped operations with <span class="highlight">group_by()</span></li>
+                            <li>Transform and clean real-world datasets</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-tasks"></i>
+                            Session Agenda
+                        </div>
+                        <ul>
+                            <li>Review of Session 1 concepts</li>
+                            <li>The pipe operator for readable code</li>
+                            <li>Core <span class="highlight">dplyr</span> verbs: <span class="highlight">mutate()</span>, <span class="highlight">arrange()</span>, <span class="highlight">summarise()</span></li>
+                            <li>Grouped operations with <span class="highlight">group_by()</span></li>
+                            <li>Hands-on practice with real datasets</li>
+                            <li>Data cleaning and transformation workflows</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Session 3 -->
+            <div class="slide session-slide session-3">
+                <div class="session-header">
+                    <div class="session-number">Session 3</div>
+                </div>
+                <h2 class="session-title">Data Visualization with ggplot2</h2>
+                <p class="session-subtitle">Creating Professional Data Visualizations</p>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-bullseye"></i>
+                            What We Will Learn
+                        </div>
+                        <ul>
+                            <li>Understand and implement the "Grammar of Graphics"</li>
+                            <li>Create scatter plots, boxplots, and bar charts</li>
+                            <li>Customize plots with titles, labels, and themes</li>
+                            <li>Build complex visualizations layer by layer</li>
+                            <li>Export publication-quality graphics</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-tasks"></i>
+                            Session Agenda
+                        </div>
+                        <ul>
+                            <li>Review of data wrangling concepts</li>
+                            <li><span class="highlight">ggplot2</span> philosophy: Data, Aesthetics, Geometries</li>
+                            <li>Building plots layer by layer</li>
+                            <li>Key geometries: points, boxplots, bars, histograms</li>
+                            <li>Plot customization: labels, themes, colors</li>
+                            <li>Creating multi-panel plots and complex layouts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Session 4 -->
+            <div class="slide session-slide session-4">
+                <div class="session-header">
+                    <div class="session-number">Session 4</div>
+                </div>
+                <h2 class="session-title">Importing Data & Descriptive Statistics</h2>
+                <p class="session-subtitle">Working with Real Data and Generating Insights</p>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-bullseye"></i>
+                            What We Will Learn
+                        </div>
+                        <ul>
+                            <li>Import data from CSV, Excel, and other formats</li>
+                            <li>Handle common data issues and missing values</li>
+                            <li>Generate comprehensive descriptive statistics</li>
+                            <li>Create professional summary tables and reports</li>
+                            <li>Identify and correct data quality issues</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-tasks"></i>
+                            Session Agenda
+                        </div>
+                        <ul>
+                            <li>Review of <span class="highlight">ggplot2</span> syntax</li>
+                            <li>Importing data with <span class="highlight">read_csv()</span> and other functions</li>
+                            <li>Data inspection with <span class="highlight">glimpse()</span> and <span class="highlight">summary()</span></li>
+                            <li>Handling missing values and data types</li>
+                            <li>Creating summary tables with <span class="highlight">dplyr</span></li>
+                            <li>Data cleaning best practices</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Session 5 -->
+            <div class="slide session-slide session-5">
+                <div class="session-header">
+                    <div class="session-number">Session 5</div>
+                </div>
+                <h2 class="session-title">Statistical Testing with R</h2>
+                <p class="session-subtitle">Applying Statistical Methods to Answer Research Questions</p>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-bullseye"></i>
+                            What We Will Learn
+                        </div>
+                        <ul>
+                            <li>Formulate hypotheses and choose appropriate tests</li>
+                            <li>Perform and interpret t-tests and correlation analysis</li>
+                            <li>Perform and interpret simple linear regression</li>
+                            <li>Understand p-values and confidence intervals</li>
+                            <li>Apply statistical methods to real research questions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-tasks"></i>
+                            Session Agenda
+                        </div>
+                        <ul>
+                            <li>Review of data inspection and cleaning</li>
+                            <li>Hypothesis testing refresher</li>
+                            <li>T-tests for group comparisons</li>
+                            <li>Correlation analysis</li>
+                            <li>Simple linear regression with <span class="highlight">lm()</span></li>
+                            <li>Interpreting and presenting statistical results</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Session 6 -->
+            <div class="slide session-slide session-6">
+                <div class="session-header">
+                    <div class="session-number">Session 6</div>
+                </div>
+                <h2 class="session-title">Capstone Project & Next Steps</h2>
+                <p class="session-subtitle">Integrating Skills and Planning Your R Journey</p>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-bullseye"></i>
+                            What We Will Learn
+                        </div>
+                        <ul>
+                            <li>Integrate all skills in a comprehensive project</li>
+                            <li>Create reproducible R scripts from start to finish</li>
+                            <li>Present data analysis findings effectively</li>
+                            <li>Identify resources for continued learning</li>
+                            <li>Apply R skills to your own research projects</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-tasks"></i>
+                            Session Agenda
+                        </div>
+                        <ul>
+                            <li>Introduction to capstone project requirements</li>
+                            <li>Independent/group work session with instructor support</li>
+                            <li>Showcase and discussion of project results</li>
+                            <li>Course wrap-up and skill assessment</li>
+                            <li>Resources for advanced R learning</li>
+                            <li>Final Q&A and next steps</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q&A Slide -->
+            <div class="slide qa-slide">
+                <div class="qa-content">
+                    <h1 class="qa-title">Questions & Answers</h1>
+                    <p style="font-size: 1.4rem; margin-bottom: 20px;">We're here to help you succeed in your R journey</p>
+                    
+                    <div class="qa-section">
+                        <h3>Common Questions</h3>
+                        <ul class="qa-list">
+                            <li>What are the system requirements for R and RStudio?</li>
+                            <li>How much programming experience do I need?</li>
+                            <li>What resources are available for practice between sessions?</li>
+                            <li>How can I apply these skills to my specific research area?</li>
+                            <li>What are the career opportunities after completing this course?</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> Email: jmursi@daystar.ac.ke</p>
+                        <p><i class="fas fa-calendar"></i> Email: ssam@daystar.ac.ke</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide-indicators">
+            <div class="indicator active" data-slide="0"></div>
+            <div class="indicator" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+            <div class="indicator" data-slide="3"></div>
+            <div class="indicator" data-slide="4"></div>
+            <div class="indicator" data-slide="5"></div>
+            <div class="indicator" data-slide="6"></div>
+            <div class="indicator" data-slide="7"></div>
+            <div class="indicator" data-slide="8"></div>
+            <div class="indicator" data-slide="9"></div>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn">Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelector('.slides');
+        const indicators = document.querySelectorAll('.indicator');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        let currentSlide = 0;
+        const totalSlides = 10;
+        
+        function goToSlide(slideIndex) {
+            if (slideIndex < 0) slideIndex = 0;
+            if (slideIndex >= totalSlides) slideIndex = totalSlides - 1;
+            
+            currentSlide = slideIndex;
+            slides.style.transform = `translateX(-${currentSlide * (100 / totalSlides)}%)`;
+            
+            // Update indicators
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+        
+        // Button event listeners
+        prevBtn.addEventListener('click', () => {
+            goToSlide(currentSlide - 1);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            goToSlide(currentSlide + 1);
+        });
+        
+        // Indicator event listeners
+        indicators.forEach(indicator => {
+            indicator.addEventListener('click', () => {
+                const slideIndex = parseInt(indicator.getAttribute('data-slide'));
+                goToSlide(slideIndex);
+            });
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                goToSlide(currentSlide - 1);
+            } else if (e.key === 'ArrowRight') {
+                goToSlide(currentSlide + 1);
+            }
+        });
+        
+        // Initialize first slide
+        goToSlide(0);
+    </script>
+</body>
+</html>
